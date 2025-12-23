@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidShare - Video Upload & Download</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>📹 VidShare</h1>
+      <p class="subtitle">Upload, share, and download videos easily</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Upload Section -->
+      <section class="upload-section">
+        <h2>Upload Video</h2>
+        <div class="upload-form">
+          <div class="upload-input-area" id="uploadArea">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p>Drag and drop your video here</p>
+            <p class="small">or click to select</p>
+            <input type="file" id="videoInput" accept="video/*" style="display: none;">
+          </div>
+          
+          <div class="file-info" id="fileInfo" style="display: none;">
+            <p>Selected: <strong id="fileName"></strong></p>
+            <p>Size: <span id="fileSize"></span></p>
+          </div>
+
+          <button id="uploadBtn" class="btn btn-primary" style="display: none;">Upload Video</button>
+          <div id="uploadProgress" style="display: none;">
+            <div class="progress-bar">
+              <div class="progress" id="progress"></div>
+            </div>
+            <p id="uploadStatus">Uploading: 0%</p>
+          </div>
+          <p class="file-limit">Maximum file size: 1GB</p>
+        </div>
+      </section>
+
+      <!-- Videos List Section -->
+      <section class="videos-section">
+        <h2>Uploaded Videos</h2>
+        <div id="videosList" class="videos-grid">
+          <p class="loading">Loading videos...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Video Player Modal -->
+  <div id="videoModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2 id="modalVideoTitle" style="margin-top: 0;"></h2>
+      <video id="videoPlayer" controls style="width: 100%; max-height: 70vh; background: #000;">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-modal-actions" style="margin-top: 20px; display: flex; gap: 10px;">
+        <a id="downloadLink" href="#" download class="btn btn-secondary" style="flex: 1; text-align: center; text-decoration: none;">⬇ Download</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 VidShare. Simple video sharing platform.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
